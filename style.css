@@ -1,0 +1,504 @@
+:root {
+    --bg-dark: #090d16;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --accent-1: #00f5d4;
+    --accent-2: #7b2cbf;
+    --accent-3: #ff006e;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+/* Hiệu ứng đốm sáng nền chuyển động */
+.bg-blobs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: floatBlob 14s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 380px;
+    height: 380px;
+    background: var(--accent-2);
+    top: -10%;
+    left: 15%;
+}
+
+.blob-2 {
+    width: 320px;
+    height: 320px;
+    background: var(--accent-1);
+    bottom: -10%;
+    right: 15%;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 260px;
+    height: 260px;
+    background: var(--accent-3);
+    top: 45%;
+    left: 55%;
+    animation-delay: -9s;
+}
+
+@keyframes floatBlob {
+    0% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(40px, -30px) scale(1.1); }
+    100% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* Khung thẻ chính (Glassmorphism + Entrance Animation) */
+.profile-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: var(--card-bg);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border: 1px solid var(--card-border);
+    border-radius: 28px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    animation: cardReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 32px 60px -15px rgba(0, 245, 212, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Avatar với vòng viền phát sáng xoay liên tục */
+.avatar-wrapper {
+    position: relative;
+    width: 124px;
+    height: 124px;
+    margin: 0 auto 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.avatar-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+    animation: spinRing 4s linear infinite;
+    padding: 3px;
+}
+
+.avatar-ring::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--bg-dark);
+    border-radius: 50%;
+}
+
+@keyframes spinRing {
+    to { transform: rotate(360deg); }
+}
+
+.avatar-img {
+    position: relative;
+    z-index: 2;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.avatar-wrapper:hover .avatar-img {
+    transform: scale(1.07);
+}
+
+.status-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    z-index: 3;
+    width: 18px;
+    height: 18px;
+    background: #10b981;
+    border: 3px solid #0f172a;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #10b981;
+}
+
+/* Tên và chức danh */
+.name {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+}
+
+.role {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-1);
+    background: rgba(0, 245, 212, 0.1);
+    border: 1px solid rgba(0, 245, 212, 0.25);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+}
+
+.bio {
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+    padding: 0 8px;
+}
+
+/* Thống kê nhỏ (CSS Grid) */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+    padding: 14px 10px;
+    margin-bottom: 24px;
+}
+
+.stat-item h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat-item span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Kỹ năng / Tags (Flexbox) */
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.skill-tag {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 13px;
+    border-radius: 10px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.skill-tag:hover,
+.skill-tag.is-active {
+    background: rgba(0, 245, 212, 0.15);
+    border-color: var(--accent-1);
+    color: var(--accent-1);
+    transform: translateY(-2px);
+}
+
+/* Nút hành động chính (Flexbox + Shimmer Effect) */
+.action-group {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.btn {
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-1), #00bbf9);
+    color: #061018;
+    box-shadow: 0 8px 20px -6px rgba(0, 245, 212, 0.5);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+.btn-primary:hover::before {
+    left: 140%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -6px rgba(0, 245, 212, 0.7);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Mạng xã hội (Flexbox) */
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+.social-link {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.social-link svg {
+    width: 19px;
+    height: 19px;
+    fill: currentColor;
+}
+
+.social-link:hover {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+    border-color: transparent;
+    transform: translateY(-4px) rotate(6deg);
+    box-shadow: 0 10px 20px -5px rgba(255, 0, 110, 0.45);
+}
+
+/* Responsive cho tablet và điện thoại (<= 768px, bao gồm 375px) */
+@media (max-width: 768px) {
+    body {
+        padding: 16px;
+    }
+
+    .profile-card {
+        padding: 32px 22px;
+        border-radius: 24px;
+    }
+
+    .name {
+        font-size: 1.55rem;
+    }
+
+    .bio {
+        padding: 0;
+        font-size: 0.9rem;
+    }
+
+    .action-group {
+        flex-direction: column;
+    }
+}
+
+/* Modal hộp thoại liên hệ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(9, 13, 22, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.modal-overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    background: #0f1624;
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: left;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: var(--text-main);
+}
+
+.btn-primary {
+    border: none;
+    cursor: pointer;
+}
+
+.contact-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.form-control {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.form-control::placeholder {
+    color: rgba(148, 163, 184, 0.65);
+}
+
+.form-control:focus {
+    border-color: var(--accent-1);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-submit {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.form-message {
+    font-size: 0.84rem;
+    min-height: 20px;
+    text-align: center;
+    margin-top: 2px;
+}
+
+.form-message.is-error {
+    color: var(--accent-3);
+}
+
+.form-message.is-success {
+    color: var(--accent-1);
+}
